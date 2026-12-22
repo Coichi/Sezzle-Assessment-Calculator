@@ -21,7 +21,7 @@ function setup(fetchImpl: typeof fetch) {
 describe('App', () => {
   it('renders the calculator', () => {
     setup(() => Promise.resolve(jsonResponse({ result: 0 })))
-    expect(screen.getByRole('heading', { name: 'Calculator' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /calculator/i })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Calculator' })).toBeInTheDocument()
   })
 

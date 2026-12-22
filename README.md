@@ -96,11 +96,21 @@ same `STATIC_DIR`.
 ### Only Node installed?
 
 Only the API needs Go. Without it, you can still use Option 1 by running just the API from the official
-Go image (this works in bash and PowerShell, from the repository root):
+Go image. Run this from `backend/`:
 
 ```bash
-docker run --rm -p 4680:4680 -v "$PWD/backend:/src" -w /src golang:1.27 go run ./cmd/server
+# bash / zsh / Git Bash
+MSYS_NO_PATHCONV=1 docker run --rm -p 4680:4680 -v "$(pwd -W 2>/dev/null || pwd):/src" -w /src golang:1.27 go run ./cmd/server
 ```
+
+```powershell
+# PowerShell
+docker run --rm -p 4680:4680 -v "${PWD}:/src" -w /src golang:1.27 go run ./cmd/server
+```
+
+> **Why the extra bits in bash?** Git Bash on Windows silently rewrites Unix-style paths such as `/src`
+> into Windows paths (`C:/Program Files/Git/src`), which Docker rejects. `MSYS_NO_PATHCONV=1` turns that
+> off and `pwd -W` hands Docker a Windows path. On macOS and Linux both are harmless no-ops.
 
 ## Configuration
 
@@ -165,7 +175,7 @@ Dockerfile             multi-stage full-stack build
 
 ```bash
 cd backend
-go test -race ./...                                          # -race needs cgo (a C toolchain); drop it if unavailable
+go test -race ./...                                          # -race needs a C compiler (gcc); without one, use: go test ./...
 go test -covermode=atomic -coverprofile=coverage.out ./...   # coverage profile
 go tool cover -func=coverage.out                             # per-function summary
 go tool cover -html=coverage.out -o coverage.html            # browsable report
@@ -174,18 +184,21 @@ go test -run='^$' -fuzz=FuzzCalculate -fuzztime=30s ./internal/api   # optional 
 
 #### Without a local Go install
 
-The official Go image runs the same commands. From the repository root:
+The official Go image runs the same commands (and includes gcc, so `-race` works). Run this from `backend/`:
 
 ```bash
-# bash / zsh
-docker run --rm -v "$PWD/backend:/src" -w /src golang:1.27 sh -c \
+# bash / zsh / Git Bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W 2>/dev/null || pwd):/src" -w /src golang:1.27 sh -c \
   'go test -race -covermode=atomic -coverprofile=coverage.out ./... && go tool cover -func=coverage.out && go tool cover -html=coverage.out -o coverage.html'
 ```
 
 ```powershell
 # PowerShell
-docker run --rm -v "${PWD}/backend:/src" -w /src golang:1.27 sh -c 'go test -race -covermode=atomic -coverprofile=coverage.out ./... && go tool cover -func=coverage.out && go tool cover -html=coverage.out -o coverage.html'
+docker run --rm -v "${PWD}:/src" -w /src golang:1.27 sh -c 'go test -race -covermode=atomic -coverprofile=coverage.out ./... && go tool cover -func=coverage.out && go tool cover -html=coverage.out -o coverage.html'
 ```
+
+The reports are written to `backend/coverage.out` and `backend/coverage.html`. See
+[Only Node installed?](#only-node-installed) for why the bash version needs `MSYS_NO_PATHCONV` and `pwd -W`.
 
 ### Frontend
 
