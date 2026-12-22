@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/dist/
+backend/bin/
+*.tsbuildinfo
+
+# Test and coverage output
+backend/coverage.out
+backend/coverage.html
+frontend/coverage/
+*.test
+
+# Environment files (may hold secrets); commit *.example instead
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
