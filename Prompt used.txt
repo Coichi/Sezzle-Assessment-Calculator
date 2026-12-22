@@ -1,0 +1,38 @@
+Lets build a full-stack calculator application with a React + TypeScript frontend and a Go backend. Every calculation should go through the Go API rather than being computed on the client. Prioritize clean, idiomatic code, a straightforward architecture, and good testability across both layers.
+
+Here's what we need:
+
+1. Calculator operations (Backend)
+- addition, subtraction, multiplication, division.
+- Also include exponentiation, square root, and percentage.
+- Expose clean REST endpoints that accept and return JSON 
+- Include a simple health check endpoint.
+- Validate requests properly and handle edge cases with clear JSON error messages and appropriate HTTP status codes—things like division by zero, negative square roots, invalid or missing fields, malformed JSON, non-finite results (NaN/Inf), and unsupported HTTP methods.
+
+2. Frontend (React + TypeScript)
+- Build an intuitive, responsive calculator UI that works cleanly on both browser and mobile.
+- Support entering inputs, triggering any of the operations above, and clearly displaying the result from the backend.
+- Add client-side validation and handle API/network errors gracefully in the UI (app should never fail silently or be left in a broken state).
+- Keep the visual design crisp and minimal—no unnecessary bloat, just something pleasant to use.
+
+3. Architecture & code quality
+- Organize the repo cleanly with separate `backend/` and `frontend/` directories, plus a sensible `.gitignore`.
+- Write idiomatic Go (prefer the standard library where it makes sense, and separate core math logic from HTTP handlers so both are easy to test).
+- Keep React components modular and well-typed in TypeScript, isolating the API client from the UI components.
+- Avoid over-engineering—keep dependencies minimal and explain any library choices you make.
+
+4. Tests & coverage
+- Write unit tests covering the core logic, API handlers, validation, and edge cases on the Go side.
+- Write unit tests covering component behavior, input validation, API integration (mocked), and error states on the React side.
+- Actually run both test suites and generate coverage reports (e.g., Go coverage profile/summary and frontend test coverage output), and make sure everything passes cleanly.
+
+5. Deployment & Git setup
+- Add a multi-stage `Dockerfile` for full-stack deployment that builds the React app and compiles the Go binary so the Go service can serve both the API and the built static frontend from a single container (configured nicely for local dev proxying/CORS too).
+- Write a clear `README.md` covering:
+  - Local development setup (backend and frontend)
+  - Running via Docker
+  - Running tests and regenerating the coverage report
+  - API usage examples (`curl` requests and sample success/error JSON responses)
+  - Key design decisions and rationale
+
+Before writing code, briefly lay out your proposed folder structure, API contract, and frontend tooling choices. Once implemented, run the tests, generate the coverage reports, verify the Docker build, and give me a concise summary of the test/coverage results and how to run the app.
